@@ -1,0 +1,233 @@
+/* KPI Cards Styles */
+
+.kpi-cards-container {
+  margin-bottom: 2rem;
+}
+
+.kpi-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* KPI Card */
+.kpi-card {
+  background: var(--bg-white);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+.kpi-card-safety::before {
+  background: var(--safety-green);
+}
+
+.kpi-card-compliance::before {
+  background: var(--compliance-blue);
+}
+
+.kpi-card-incident::before {
+  background: var(--incident-red);
+}
+
+.kpi-card-warning::before {
+  background: var(--incident-orange);
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Card Header */
+.kpi-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.kpi-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius);
+  color: white;
+}
+
+.kpi-icon.bg-safety {
+  background: linear-gradient(135deg, var(--safety-green), #059669);
+}
+
+.kpi-icon.bg-compliance {
+  background: linear-gradient(135deg, var(--compliance-blue), #2563eb);
+}
+
+.kpi-icon.bg-incident {
+  background: linear-gradient(135deg, var(--incident-red), #dc2626);
+}
+
+.kpi-icon.bg-warning {
+  background: linear-gradient(135deg, var(--incident-orange), #d97706);
+}
+
+.kpi-trend {
+  display: flex;
+  align-items: center;
+}
+
+.trend-up {
+  color: var(--safety-green);
+}
+
+.trend-down {
+  color: var(--incident-red);
+}
+
+/* Card Body */
+.kpi-card-body {
+  text-align: left;
+}
+
+.kpi-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-description {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* Loading State */
+.kpi-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.kpi-card-skeleton {
+  background: var(--bg-white);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+.skeleton-header {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-gray-100);
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  animation: skeleton-pulse 2s infinite;
+}
+
+.skeleton-value {
+  width: 120px;
+  height: 40px;
+  background: var(--bg-gray-100);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  animation: skeleton-pulse 2s infinite;
+}
+
+.skeleton-description {
+  width: 80%;
+  height: 16px;
+  background: var(--bg-gray-100);
+  border-radius: 4px;
+  animation: skeleton-pulse 2s infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Error State */
+.kpi-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: var(--bg-white);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-light);
+  color: var(--incident-red);
+}
+
+.kpi-error p {
+  color: var(--incident-red);
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .kpi-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .kpi-card {
+    padding: 1.25rem;
+  }
+  
+  .kpi-value {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-card {
+    padding: 1rem;
+  }
+  
+  .kpi-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .kpi-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .kpi-value {
+    font-size: 1.75rem;
+  }
+}
