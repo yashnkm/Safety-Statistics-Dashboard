@@ -3,7 +3,12 @@
     "allow": [
       "Bash(npx create-react-app:*)",
       "Bash(node:*)",
-      "Bash(ss:*)"
+      "Bash(ss:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm start)",
+      "Bash(npm run build:*)",
+      "Bash(psql:*)",
+      "Bash(sc query:*)"
     ],
     "deny": [],
     "ask": []

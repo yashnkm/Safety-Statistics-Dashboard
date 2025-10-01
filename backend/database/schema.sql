@@ -1,164 +1,117 @@
--- Safety Statistics Dashboard Database Schema
+-- Safety Dashboard Database Schema
 
 -- Create database (run this separately)
 -- CREATE DATABASE safety_dashboard;
 
--- Connect to the database and run the rest of the script
-
 -- Sites/Departments table
 CREATE TABLE sites (
     id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL UNIQUE,
-    location VARCHAR(255),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    name VARCHAR(100) NOT NULL,
+    location VARCHAR(200),
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Employees table
-CREATE TABLE employees (
-    id SERIAL PRIMARY KEY,
-    employee_id VARCHAR(50) UNIQUE NOT NULL,
-    name VARCHAR(255) NOT NULL,
-    site_id INTEGER REFERENCES sites(id),
-    position VARCHAR(255),
-    start_date DATE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- KPI Statistics table
-CREATE TABLE kpi_statistics (
+-- KPI Metrics table
+CREATE TABLE kpi_metrics (
     id SERIAL PRIMARY KEY,
     site_id INTEGER REFERENCES sites(id),
     date DATE NOT NULL,
     man_days INTEGER DEFAULT 0,
-    safe_work_hours DECIMAL(10,2) DEFAULT 0,
+    safe_work_hours INTEGER DEFAULT 0,
     lost_time_injuries INTEGER DEFAULT 0,
     near_miss_reports INTEGER DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Training records
-CREATE TABLE training_records (
+-- Training data
+CREATE TABLE training_data (
     id SERIAL PRIMARY KEY,
     site_id INTEGER REFERENCES sites(id),
-    employee_id INTEGER REFERENCES employees(id),
-    training_type VARCHAR(255) NOT NULL, -- 'safety_induction', 'toolbox_talk', 'job_specific'
-    completion_date DATE,
-    target_date DATE,
-    status VARCHAR(50) DEFAULT 'pending', -- 'pending', 'completed', 'overdue'
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    date DATE NOT NULL,
+    safety_induction_completed INTEGER DEFAULT 0,
+    safety_induction_target INTEGER DEFAULT 100,
+    toolbox_talks INTEGER DEFAULT 0,
+    job_specific_training INTEGER DEFAULT 0,
+    training_target INTEGER DEFAULT 50,
+    training_achieved INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Training targets
-CREATE TABLE training_targets (
+-- Compliance data
+CREATE TABLE compliance_data (
     id SERIAL PRIMARY KEY,
     site_id INTEGER REFERENCES sites(id),
-    training_type VARCHAR(255) NOT NULL,
-    month INTEGER NOT NULL, -- 1-12
-    year INTEGER NOT NULL,
-    target_count INTEGER NOT NULL,
-    achieved_count INTEGER DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    date DATE NOT NULL,
+    formal_safety_inspections INTEGER DEFAULT 0,
+    non_compliances_raised INTEGER DEFAULT 0,
+    non_compliances_closed INTEGER DEFAULT 0,
+    safety_observations_raised INTEGER DEFAULT 0,
+    safety_observations_closed INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Safety inspections
-CREATE TABLE safety_inspections (
+-- Emergency and Audits
+CREATE TABLE emergency_audits (
     id SERIAL PRIMARY KEY,
     site_id INTEGER REFERENCES sites(id),
-    inspection_date DATE NOT NULL,
-    inspector_name VARCHAR(255),
-    status VARCHAR(50) DEFAULT 'pending', -- 'pending', 'completed', 'overdue'
-    score DECIMAL(5,2), -- inspection score out of 100
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    date DATE NOT NULL,
+    mock_drills_conducted INTEGER DEFAULT 0,
+    internal_audits_completed INTEGER DEFAULT 0,
+    swms_count INTEGER DEFAULT 0, -- Safe Work Method Statements
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Non-compliances
-CREATE TABLE non_compliances (
+-- Incidents data
+CREATE TABLE incidents_data (
     id SERIAL PRIMARY KEY,
     site_id INTEGER REFERENCES sites(id),
-    raised_date DATE NOT NULL,
-    closed_date DATE,
-    description TEXT,
-    severity VARCHAR(50), -- 'low', 'medium', 'high', 'critical'
-    status VARCHAR(50) DEFAULT 'open', -- 'open', 'closed'
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Safety observations
-CREATE TABLE safety_observations (
-    id SERIAL PRIMARY KEY,
-    site_id INTEGER REFERENCES sites(id),
-    observation_date DATE NOT NULL,
-    closed_date DATE,
-    observer_name VARCHAR(255),
-    description TEXT,
-    action_required BOOLEAN DEFAULT false,
-    status VARCHAR(50) DEFAULT 'open', -- 'open', 'closed'
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Mock drills
-CREATE TABLE mock_drills (
-    id SERIAL PRIMARY KEY,
-    site_id INTEGER REFERENCES sites(id),
-    drill_date DATE NOT NULL,
-    drill_type VARCHAR(255), -- 'fire', 'evacuation', 'emergency_response'
-    participants_count INTEGER,
-    duration_minutes INTEGER,
-    success_rating DECIMAL(3,2), -- rating out of 5
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Internal audits
-CREATE TABLE internal_audits (
-    id SERIAL PRIMARY KEY,
-    site_id INTEGER REFERENCES sites(id),
-    audit_date DATE NOT NULL,
-    audit_type VARCHAR(255),
-    auditor_name VARCHAR(255),
-    findings_count INTEGER DEFAULT 0,
-    status VARCHAR(50) DEFAULT 'completed',
-    score DECIMAL(5,2), -- audit score out of 100
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Safe Work Method Statements
-CREATE TABLE swms_records (
-    id SERIAL PRIMARY KEY,
-    site_id INTEGER REFERENCES sites(id),
-    created_date DATE NOT NULL,
-    document_name VARCHAR(255),
-    activity_type VARCHAR(255),
-    approved_by VARCHAR(255),
-    approval_date DATE,
-    status VARCHAR(50) DEFAULT 'active', -- 'active', 'inactive', 'under_review'
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Incidents table
-CREATE TABLE incidents (
-    id SERIAL PRIMARY KEY,
-    site_id INTEGER REFERENCES sites(id),
-    incident_date DATE NOT NULL,
-    incident_type VARCHAR(255), -- 'near_miss', 'first_aid', 'medical_treatment', 'lost_time'
-    employee_id INTEGER REFERENCES employees(id),
-    description TEXT,
-    severity VARCHAR(50), -- 'minor', 'moderate', 'major', 'critical'
-    investigation_complete BOOLEAN DEFAULT false,
-    days_lost INTEGER DEFAULT 0, -- for lost time injuries
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    date DATE NOT NULL,
+    near_miss_reports INTEGER DEFAULT 0,
+    first_aid_injuries INTEGER DEFAULT 0,
+    medical_treatment_injuries INTEGER DEFAULT 0,
+    lost_time_injuries INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
 -- Insert sample sites
-INSERT INTO sites (name, location) VALUES 
-('Main Office', 'Downtown'),
-('Construction Site A', 'North District'),
-('Manufacturing Plant', 'Industrial Zone'),
-('Warehouse B', 'South District');
+INSERT INTO sites (name, location) VALUES
+('Main Office', 'Sydney, NSW'),
+('Construction Site A', 'Melbourne, VIC'),
+('Manufacturing Plant', 'Brisbane, QLD'),
+('Warehouse B', 'Perth, WA');
 
--- Create indexes for better performance
-CREATE INDEX idx_kpi_statistics_date ON kpi_statistics(date);
-CREATE INDEX idx_kpi_statistics_site ON kpi_statistics(site_id);
-CREATE INDEX idx_incidents_date ON incidents(incident_date);
-CREATE INDEX idx_incidents_type ON incidents(incident_type);
-CREATE INDEX idx_training_records_site ON training_records(site_id);
-CREATE INDEX idx_safety_inspections_date ON safety_inspections(inspection_date);
+-- Insert sample data for current month
+INSERT INTO kpi_metrics (site_id, date, man_days, safe_work_hours, lost_time_injuries, near_miss_reports) VALUES
+(1, CURRENT_DATE - INTERVAL '30 days', 1250, 10000, 0, 15),
+(1, CURRENT_DATE - INTERVAL '29 days', 1255, 10040, 0, 12),
+(1, CURRENT_DATE - INTERVAL '28 days', 1260, 10080, 1, 18),
+(2, CURRENT_DATE - INTERVAL '30 days', 800, 6400, 0, 8),
+(2, CURRENT_DATE - INTERVAL '29 days', 805, 6440, 0, 10),
+(2, CURRENT_DATE - INTERVAL '28 days', 810, 6480, 0, 7);
+
+-- Insert training data
+INSERT INTO training_data (site_id, date, safety_induction_completed, safety_induction_target, toolbox_talks, job_specific_training, training_target, training_achieved) VALUES
+(1, CURRENT_DATE - INTERVAL '7 days', 85, 100, 25, 18, 50, 43),
+(2, CURRENT_DATE - INTERVAL '7 days', 92, 100, 30, 22, 50, 52),
+(3, CURRENT_DATE - INTERVAL '7 days', 78, 100, 20, 15, 50, 35);
+
+-- Insert compliance data
+INSERT INTO compliance_data (site_id, date, formal_safety_inspections, non_compliances_raised, non_compliances_closed, safety_observations_raised, safety_observations_closed) VALUES
+(1, CURRENT_DATE - INTERVAL '7 days', 12, 8, 6, 25, 23),
+(2, CURRENT_DATE - INTERVAL '7 days', 10, 5, 5, 18, 16),
+(3, CURRENT_DATE - INTERVAL '7 days', 8, 3, 2, 12, 11);
+
+-- Insert emergency and audits data
+INSERT INTO emergency_audits (site_id, date, mock_drills_conducted, internal_audits_completed, swms_count) VALUES
+(1, CURRENT_DATE - INTERVAL '7 days', 2, 1, 45),
+(2, CURRENT_DATE - INTERVAL '7 days', 1, 1, 38),
+(3, CURRENT_DATE - INTERVAL '7 days', 1, 0, 32);
+
+-- Insert incidents data
+INSERT INTO incidents_data (site_id, date, near_miss_reports, first_aid_injuries, medical_treatment_injuries, lost_time_injuries) VALUES
+(1, CURRENT_DATE - INTERVAL '30 days', 15, 3, 1, 0),
+(1, CURRENT_DATE - INTERVAL '29 days', 12, 2, 0, 0),
+(1, CURRENT_DATE - INTERVAL '28 days', 18, 4, 2, 1),
+(2, CURRENT_DATE - INTERVAL '30 days', 8, 1, 0, 0),
+(2, CURRENT_DATE - INTERVAL '29 days', 10, 2, 1, 0),
+(2, CURRENT_DATE - INTERVAL '28 days', 7, 1, 0, 0);

@@ -1,224 +1,133 @@
 # Safety Statistics Dashboard
 
-A modern, professional workplace health and safety monitoring dashboard built with React.js frontend and PostgreSQL backend.
+A modern, professional workplace health and safety monitoring dashboard built with React.js, TypeScript, and PostgreSQL.
 
 ## Features
 
-### 📊 Top-level KPI Cards
-- Man Days
-- Safe Work Hours (Cumulative)
-- Lost Time Injuries
-- Near Miss Reports
+### 🚀 Modern Dashboard Interface
+- Clean, minimal design with corporate color scheme
+- Responsive layout that works on all devices
+- Real-time data updates with professional charts and gauges
 
-### 🎓 Training Section
-- Safety Induction progress (gauge/donut chart)
-- Tool Box Talks (bar chart)
-- Job-Specific Training (bar chart)
-- Training Targets vs Achieved (progress bars)
+### 📊 Comprehensive Safety Monitoring
+- **KPI Cards**: Man Days, Safe Work Hours, Lost Time Injuries, Near Miss Reports
+- **Training Section**: Safety Induction progress, Tool Box Talks, Job-Specific Training
+- **Compliance Section**: Safety Inspections, Non-Compliances, Safety Observations
+- **Emergency & Audits**: Mock Drills, Internal Audits, Safe Work Method Statements
+- **Incidents Section**: Near Miss Reports, First Aid Injuries, Medical Treatment Injuries
 
-### ✅ Compliance Section
-- Formal Safety Inspections (gauge chart)
-- Non-Compliances Raised & Closed (bar chart)
-- Safety Observations Raised & Closed (line chart)
+### 🎯 Interactive Features
+- Site/Department filtering
+- Date range selection (7, 30, 90 days)
+- Real-time data refresh
+- Professional charts and visualizations
 
-### 🚨 Emergency & Audits Section
-- Mock Drills conducted (timeline by month)
-- Internal Audits completed (bar chart)
-- Safe Work Method Statements (count + trend)
+## Tech Stack
 
-### ⚠️ Incidents Section
-- Near Miss Reports (trend line)
-- First Aid Injuries (bar chart)
-- Medical Treatment Injuries (bar chart)
-- Lost Time Injuries (detailed statistics)
+### Frontend
+- **React 18** with TypeScript
+- **Tailwind CSS** for styling
+- **Shadcn/ui** components
+- **Recharts** for data visualization
+- **Axios** for API communication
 
-### 🔍 Filters
-- Date Range selector
-- Site/Department dropdown
-- Real-time data filtering
+### Backend
+- **Node.js** with Express.js
+- **PostgreSQL** database
+- **TypeScript** for type safety
+- **CORS** and security middleware
 
-## Technology Stack
-
-- **Frontend**: React.js, Recharts, Lucide React
-- **Backend**: Node.js, Express.js
-- **Database**: PostgreSQL
-- **Styling**: CSS3 with CSS Variables
-
-## Setup Instructions
+## Quick Start
 
 ### Prerequisites
+- Node.js 16+
+- PostgreSQL 12+
+- npm or yarn
 
-1. **Node.js** (v14 or higher)
-2. **PostgreSQL** (v12 or higher)
-3. **Git**
-
-### Installation Steps
-
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd "PowerBIdashboard application"
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   # Install root dependencies
-   npm install
-
-   # Install backend dependencies
-   cd backend
-   npm install
-
-   # Install frontend dependencies
-   cd ../frontend
-   npm install
-
-   cd ..
-   ```
-
-3. **Setup PostgreSQL Database:**
-   
-   **Option 1: Using pgAdmin or psql command line:**
+### Database Setup
+1. Create PostgreSQL database:
    ```sql
    CREATE DATABASE safety_dashboard;
    ```
 
-   **Option 2: Using psql command:**
+2. Run the schema:
    ```bash
-   psql -U postgres -c "CREATE DATABASE safety_dashboard;"
+   psql -d safety_dashboard -f backend/database/schema.sql
    ```
 
-4. **Configure Environment Variables:**
-   
-   Edit `backend/.env` file and update the database password:
-   ```env
-   DB_HOST=localhost
-   DB_PORT=5432
-   DB_NAME=safety_dashboard
-   DB_USER=postgres
-   DB_PASSWORD=your_actual_password_here
-   
-   PORT=5000
-   NODE_ENV=development
-   JWT_SECRET=your_jwt_secret_key_here_change_in_production
-   CORS_ORIGIN=http://localhost:3000
-   ```
+3. Update database credentials in `backend/.env`
 
-5. **Initialize Database Schema:**
-   ```bash
-   # Connect to PostgreSQL and run the schema file
-   psql -U postgres -d safety_dashboard -f backend/database/schema.sql
-   
-   # Load sample data
-   psql -U postgres -d safety_dashboard -f backend/database/sample_data.sql
-   ```
+### Backend Setup
+```bash
+cd backend
+npm install
+npm run build
+npm run dev
+```
 
-6. **Start the Application:**
-   ```bash
-   # Start both backend and frontend simultaneously
-   npm run dev
-   
-   # OR start them separately:
-   # Backend (in one terminal)
-   npm run server
-   
-   # Frontend (in another terminal)
-   npm run client
-   ```
+### Frontend Setup
+```bash
+# From project root
+npm install
+npm start
+```
 
-7. **Access the Dashboard:**
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:5000
-   - Health Check: http://localhost:5000/api/health
+Visit `http://localhost:3000` to view the dashboard.
+
+## Available Scripts
+
+### `npm start`
+Runs the app in development mode at [http://localhost:3000](http://localhost:3000)
+
+### `npm run build`
+Builds the app for production to the `build` folder
+
+### `npm test`
+Launches the test runner in interactive watch mode
+
+## Project Structure
+
+```
+safety-dashboard/
+├── src/
+│   ├── components/
+│   │   ├── ui/              # Shadcn/ui components
+│   │   ├── charts/          # Chart components
+│   │   ├── dashboard/       # Dashboard sections
+│   │   └── layout/          # Layout components
+│   ├── hooks/               # Custom React hooks
+│   ├── lib/                 # Utility functions
+│   ├── types/               # TypeScript types
+│   └── data/               # Mock data
+├── backend/
+│   ├── src/
+│   │   ├── controllers/     # API controllers
+│   │   ├── routes/          # API routes
+│   │   └── database/        # Database connection
+│   └── database/
+│       └── schema.sql       # Database schema
+└── public/                  # Static assets
+```
 
 ## API Endpoints
 
-- `GET /api/health` - Health check
-- `GET /api/test-db` - Database connection test
-- `GET /api/dashboard/kpi` - KPI statistics
-- `GET /api/dashboard/training` - Training statistics
-- `GET /api/dashboard/compliance` - Compliance statistics
-- `GET /api/dashboard/emergency-audits` - Emergency and audit statistics
-- `GET /api/dashboard/incidents` - Incident statistics
-- `GET /api/dashboard/sites` - Available sites/departments
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/dashboard/sites` | GET | Get all sites |
+| `/api/dashboard/kpi-metrics` | GET | Get KPI metrics |
+| `/api/dashboard/training` | GET | Get training data |
+| `/api/dashboard/compliance` | GET | Get compliance data |
+| `/api/dashboard/emergency-audits` | GET | Get emergency audits data |
+| `/api/dashboard/incidents` | GET | Get incidents data |
 
-All endpoints support query parameters for filtering:
-- `site_id` - Filter by specific site
-- `start_date` - Start date for date range
-- `end_date` - End date for date range
+## Color Scheme
 
-## Database Schema
-
-The database includes the following main tables:
-- `sites` - Site/department information
-- `employees` - Employee records
-- `kpi_statistics` - Daily KPI metrics
-- `training_records` - Training completions
-- `safety_inspections` - Inspection records
-- `non_compliances` - Non-compliance incidents
-- `safety_observations` - Safety observations
-- `mock_drills` - Emergency drill records
-- `internal_audits` - Audit records
-- `swms_records` - Safe Work Method Statements
-- `incidents` - All safety incidents
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Database Connection Failed:**
-   - Verify PostgreSQL is running
-   - Check database credentials in `.env`
-   - Ensure database exists
-
-2. **Port Already in Use:**
-   - Change PORT in `backend/.env`
-   - Update CORS_ORIGIN accordingly
-
-3. **Frontend Not Loading:**
-   - Ensure all dependencies are installed
-   - Check console for errors
-   - Verify API connection
-
-### Testing Database Connection
-
-```bash
-# Test backend API
-curl http://localhost:5000/api/health
-
-# Test database connection
-curl http://localhost:5000/api/test-db
-```
-
-## Development
-
-### Adding New Features
-
-1. **Backend:** Add routes in `backend/routes/`, controllers in `backend/controllers/`
-2. **Frontend:** Add components in `frontend/src/components/`
-3. **Database:** Update schema in `backend/database/schema.sql`
-
-### Code Structure
-
-```
-├── backend/
-│   ├── controllers/     # API controllers
-│   ├── database/        # Database schema and sample data
-│   ├── models/          # Database models
-│   ├── routes/          # API routes
-│   └── server.js        # Main server file
-├── frontend/
-│   ├── public/          # Static files
-│   └── src/
-│       ├── components/  # React components
-│       └── services/    # API services
-└── package.json         # Root package configuration
-```
+- **Primary (Safety)**: `#10b981` (Green-500)
+- **Secondary (Compliance)**: `#3b82f6` (Blue-500)
+- **Warning**: `#f59e0b` (Amber-500)
+- **Danger**: `#ef4444` (Red-500)
+- **Background**: White with gray accents
 
 ## License
 
-This project is licensed under the MIT License.
-
-## Support
-
-For support and questions, please refer to the documentation or create an issue in the project repository.
+This project is licensed under the ISC License.
